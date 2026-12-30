@@ -1,0 +1,109 @@
+restart -f
+run -all
+# Closing VCD file "Async_FIFO.vcd"
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# Write Data is: 00
+# Write Data is: aa
+# Write Data is: ba
+# Write Data is: 67
+# PASS: Case 1, Read Data: aa
+# Write Data is: fc
+# Write Data is: ed
+# PASS: Case 2, Read Data: ba
+# Write Data is: ff
+# Write Data is: 56
+# PASS: Case 3, Read Data: 67
+# Write Data is: 47
+# Write Data is: 63
+# PASS: Case 4, Read Data: fc
+# Write Data is: 81
+# PASS: Case 5, Read Data: ed
+# PASS: Case 6, Read Data: ff
+# PASS: Case 7, Read Data: 56
+# PASS: Case 8, Read Data: 47
+# PASS: Case 9, Read Data: 63
+# PASS: Case 10, Read Data: 81
+# ** Note: $stop    : C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/TB/Async_FIFO_TB.v(48)
+#    Time: 2600 ns  Iteration: 0  Instance: /Async_FIFO_TB
+# Break in Module Async_FIFO_TB at C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/TB/Async_FIFO_TB.v line 48
+# Compile of Async_FIFO_TOP.v was successful.
+# Compile of Double_Flop_Sync.v was successful.
+# Compile of FIFO_Mem_Ctrl.v was successful.
+# Compile of FIFO_Read_Ctrl.v was successful.
+# Compile of FIFO_Write_Ctrl.v was successful.
+# Compile of Async_FIFO_TB.v was successful.
+# 6 compiles, 0 failed with no errors.
+restart
+# Closing VCD file "Async_FIFO.vcd"
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+# Loading work.Async_FIFO_TB
+# Loading work.ASYNC_FIFO_TOP
+# Loading work.FIFO_MEM_CTRL
+# Loading work.DF_SYNC
+# Loading work.FIFO_WRITE_CTRL
+# Loading work.FIFO_READ_CTRL
+add wave -position insertpoint sim:/Async_FIFO_TB/*
+run -all
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# Write Data is: 00
+# Write Data is: aa
+# Write Data is: ba
+# Write Data is: 67
+# PASS: Case 1, Read Data: aa
+# Write Data is: fc
+# Write Data is: ed
+# PASS: Case 2, Read Data: ba
+# Write Data is: ff
+# Write Data is: 56
+# PASS: Case 3, Read Data: 67
+# Write Data is: 47
+# Write Data is: 63
+# PASS: Case 4, Read Data: fc
+# Write Data is: 81
+# PASS: Case 5, Read Data: ed
+# PASS: Case 6, Read Data: ff
+# PASS: Case 7, Read Data: 56
+# PASS: Case 8, Read Data: 47
+# PASS: Case 9, Read Data: 63
+# PASS: Case 10, Read Data: 81
+# ** Note: $stop    : C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/TB/Async_FIFO_TB.v(48)
+#    Time: 2600 ns  Iteration: 0  Instance: /Async_FIFO_TB
+# Break in Module Async_FIFO_TB at C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/TB/Async_FIFO_TB.v line 48
+transcript file simulation_results.txt
+restart -f
+run -all
+# Closing VCD file "Async_FIFO.vcd"
+# GetModuleFileName: The specified module could not be found.
+# 
+# 
+# Write Data is: 00
+# Write Data is: aa
+# Write Data is: ba
+# Write Data is: 67
+# PASS: Case 1, Read Data: aa
+# Write Data is: fc
+# Write Data is: ed
+# PASS: Case 2, Read Data: ba
+# Write Data is: ff
+# Write Data is: 56
+# PASS: Case 3, Read Data: 67
+# Write Data is: 47
+# Write Data is: 63
+# PASS: Case 4, Read Data: fc
+# Write Data is: 81
+# PASS: Case 5, Read Data: ed
+# PASS: Case 6, Read Data: ff
+# PASS: Case 7, Read Data: 56
+# PASS: Case 8, Read Data: 47
+# PASS: Case 9, Read Data: 63
+# PASS: Case 10, Read Data: 81
+# ** Note: $stop    : C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/TB/Async_FIFO_TB.v(48)
+#    Time: 2600 ns  Iteration: 0  Instance: /Async_FIFO_TB
+# Break in Module Async_FIFO_TB at C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/TB/Async_FIFO_TB.v line 48
+write format wave -window .main_pane.wave.interior.cs.body.pw.wf {C:/MY CODES/4. VLSI/Verilog/PROJECTS/Asynchronous_FIFO/simulation/waveforms.do}
+# End time: 21:10:19 on Dec 30,2026, Elapsed time: 0:09:52
+# Errors: 0, Warnings: 1

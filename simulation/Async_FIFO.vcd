@@ -1,0 +1,1279 @@
+$date
+	Wed Dec 30 21:09:26 2026
+$end
+$version
+	ModelSim Version 2020.1
+$end
+$timescale
+	1ps
+$end
+
+$scope module Async_FIFO_TB $end
+$var parameter 32 ! ADDR_SIZE $end
+$var parameter 32 " DATA_SIZE $end
+$var parameter 32 # FIFO_DEPTH $end
+$var parameter 32 $ PTR_WIDTH $end
+$var parameter 32 % BURST_LENGTH $end
+$var parameter 32 & WRITE_CLK_PERIOD $end
+$var parameter 32 ' READ_CLK_PERIOD $end
+$var reg 1 ( w_clk $end
+$var reg 1 ) w_rstn $end
+$var reg 1 * w_inc $end
+$var reg 8 + w_data [7:0] $end
+$var reg 1 , r_clk $end
+$var reg 1 - r_rstn $end
+$var reg 1 . r_inc $end
+$var wire 1 / r_data [7] $end
+$var wire 1 0 r_data [6] $end
+$var wire 1 1 r_data [5] $end
+$var wire 1 2 r_data [4] $end
+$var wire 1 3 r_data [3] $end
+$var wire 1 4 r_data [2] $end
+$var wire 1 5 r_data [1] $end
+$var wire 1 6 r_data [0] $end
+$var wire 1 7 w_full $end
+$var wire 1 8 r_empty $end
+$var integer 32 9 wrt_itr $end
+$var integer 32 : rd_itr $end
+
+$scope task initialise $end
+$upscope $end
+
+$scope task wrt_reset $end
+$upscope $end
+
+$scope task rd_reset $end
+$upscope $end
+
+$scope task wrt_data $end
+$upscope $end
+
+$scope task rd_data $end
+$upscope $end
+
+$scope module DUT $end
+$var parameter 32 ; ADDR_SIZE $end
+$var parameter 32 < DATA_SIZE $end
+$var parameter 32 = FIFO_DEPTH $end
+$var parameter 32 > PTR_WIDTH $end
+$var wire 1 ? w_clk $end
+$var wire 1 @ w_rstn $end
+$var wire 1 A w_inc $end
+$var wire 1 B w_data [7] $end
+$var wire 1 C w_data [6] $end
+$var wire 1 D w_data [5] $end
+$var wire 1 E w_data [4] $end
+$var wire 1 F w_data [3] $end
+$var wire 1 G w_data [2] $end
+$var wire 1 H w_data [1] $end
+$var wire 1 I w_data [0] $end
+$var wire 1 J r_clk $end
+$var wire 1 K r_rstn $end
+$var wire 1 L r_inc $end
+$var wire 1 / r_data [7] $end
+$var wire 1 0 r_data [6] $end
+$var wire 1 1 r_data [5] $end
+$var wire 1 2 r_data [4] $end
+$var wire 1 3 r_data [3] $end
+$var wire 1 4 r_data [2] $end
+$var wire 1 5 r_data [1] $end
+$var wire 1 6 r_data [0] $end
+$var wire 1 7 w_full $end
+$var wire 1 8 r_empty $end
+$var wire 1 M w_addr [2] $end
+$var wire 1 N w_addr [1] $end
+$var wire 1 O w_addr [0] $end
+$var wire 1 P r_addr [2] $end
+$var wire 1 Q r_addr [1] $end
+$var wire 1 R r_addr [0] $end
+$var wire 1 S w_ptr_gray [3] $end
+$var wire 1 T w_ptr_gray [2] $end
+$var wire 1 U w_ptr_gray [1] $end
+$var wire 1 V w_ptr_gray [0] $end
+$var wire 1 W r_ptr_gray [3] $end
+$var wire 1 X r_ptr_gray [2] $end
+$var wire 1 Y r_ptr_gray [1] $end
+$var wire 1 Z r_ptr_gray [0] $end
+$var wire 1 [ r2w_ptr [3] $end
+$var wire 1 \ r2w_ptr [2] $end
+$var wire 1 ] r2w_ptr [1] $end
+$var wire 1 ^ r2w_ptr [0] $end
+$var wire 1 _ w2r_ptr [3] $end
+$var wire 1 ` w2r_ptr [2] $end
+$var wire 1 a w2r_ptr [1] $end
+$var wire 1 b w2r_ptr [0] $end
+
+$scope module fifo_mem_unit $end
+$var parameter 32 c ADDR_SIZE $end
+$var parameter 32 d DATA_SIZE $end
+$var parameter 32 e FIFO_DEPTH $end
+$var wire 1 ? w_clk $end
+$var wire 1 @ w_rstn $end
+$var wire 1 7 w_full $end
+$var wire 1 A w_inc $end
+$var wire 1 M w_addr [2] $end
+$var wire 1 N w_addr [1] $end
+$var wire 1 O w_addr [0] $end
+$var wire 1 B w_data [7] $end
+$var wire 1 C w_data [6] $end
+$var wire 1 D w_data [5] $end
+$var wire 1 E w_data [4] $end
+$var wire 1 F w_data [3] $end
+$var wire 1 G w_data [2] $end
+$var wire 1 H w_data [1] $end
+$var wire 1 I w_data [0] $end
+$var wire 1 P r_addr [2] $end
+$var wire 1 Q r_addr [1] $end
+$var wire 1 R r_addr [0] $end
+$var wire 1 / r_data [7] $end
+$var wire 1 0 r_data [6] $end
+$var wire 1 1 r_data [5] $end
+$var wire 1 2 r_data [4] $end
+$var wire 1 3 r_data [3] $end
+$var wire 1 4 r_data [2] $end
+$var wire 1 5 r_data [1] $end
+$var wire 1 6 r_data [0] $end
+$var integer 32 f itr $end
+$upscope $end
+
+$scope module r2w_sync_unit $end
+$var parameter 32 g WIDTH $end
+$var wire 1 ? clk $end
+$var wire 1 @ rstn $end
+$var wire 1 W async_ip [3] $end
+$var wire 1 X async_ip [2] $end
+$var wire 1 Y async_ip [1] $end
+$var wire 1 Z async_ip [0] $end
+$var reg 4 h sync_op [3:0] $end
+$var reg 4 i mid_flop [3:0] $end
+$upscope $end
+
+$scope module fifo_write_unit $end
+$var parameter 32 j PTR_WIDTH $end
+$var wire 1 ? w_clk $end
+$var wire 1 @ w_rstn $end
+$var wire 1 A w_inc $end
+$var wire 1 [ r_ptr_sync [3] $end
+$var wire 1 \ r_ptr_sync [2] $end
+$var wire 1 ] r_ptr_sync [1] $end
+$var wire 1 ^ r_ptr_sync [0] $end
+$var wire 1 M w_addr [2] $end
+$var wire 1 N w_addr [1] $end
+$var wire 1 O w_addr [0] $end
+$var reg 4 k w_ptr_gray [3:0] $end
+$var wire 1 7 w_full $end
+$var reg 4 l w_ptr [3:0] $end
+$var wire 1 m w_ptr_next [3] $end
+$var wire 1 n w_ptr_next [2] $end
+$var wire 1 o w_ptr_next [1] $end
+$var wire 1 p w_ptr_next [0] $end
+$var wire 1 q w_ptr_bin2gray [3] $end
+$var wire 1 r w_ptr_bin2gray [2] $end
+$var wire 1 s w_ptr_bin2gray [1] $end
+$var wire 1 t w_ptr_bin2gray [0] $end
+$upscope $end
+
+$scope module write2read_sync_unit $end
+$var parameter 32 u WIDTH $end
+$var wire 1 J clk $end
+$var wire 1 K rstn $end
+$var wire 1 S async_ip [3] $end
+$var wire 1 T async_ip [2] $end
+$var wire 1 U async_ip [1] $end
+$var wire 1 V async_ip [0] $end
+$var reg 4 v sync_op [3:0] $end
+$var reg 4 w mid_flop [3:0] $end
+$upscope $end
+
+$scope module fifo_read_unit $end
+$var parameter 32 x PTR_WIDTH $end
+$var wire 1 J r_clk $end
+$var wire 1 K r_rstn $end
+$var wire 1 L r_inc $end
+$var wire 1 _ w_ptr_sync [3] $end
+$var wire 1 ` w_ptr_sync [2] $end
+$var wire 1 a w_ptr_sync [1] $end
+$var wire 1 b w_ptr_sync [0] $end
+$var wire 1 P r_addr [2] $end
+$var wire 1 Q r_addr [1] $end
+$var wire 1 R r_addr [0] $end
+$var reg 4 y r_ptr_gray [3:0] $end
+$var wire 1 8 r_empty $end
+$var reg 4 z r_ptr [3:0] $end
+$var wire 1 { r_ptr_next [3] $end
+$var wire 1 | r_ptr_next [2] $end
+$var wire 1 } r_ptr_next [1] $end
+$var wire 1 ~ r_ptr_next [0] $end
+$var wire 1 !! r_ptr_bin2gray [3] $end
+$var wire 1 "! r_ptr_bin2gray [2] $end
+$var wire 1 #! r_ptr_bin2gray [1] $end
+$var wire 1 $! r_ptr_bin2gray [0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0(
+1)
+0*
+b0 +
+0,
+1-
+0.
+bx h
+bx i
+bx k
+bx l
+bx v
+bx w
+bx y
+bx z
+b11 !
+b1000 "
+b1000 #
+b100 $
+b1010 %
+b110010 &
+b1100100 '
+b11 ;
+b1000 <
+b1000 =
+b100 >
+b11 c
+b1000 d
+b1000 e
+b100 g
+b100 j
+b100 u
+b100 x
+bx 9
+bx :
+bx f
+x6
+x5
+x4
+x3
+x2
+x1
+x0
+x/
+x7
+x8
+xO
+xN
+xM
+xR
+xQ
+xP
+xV
+xU
+xT
+xS
+xZ
+xY
+xX
+xW
+x^
+x]
+x\
+x[
+xb
+xa
+x`
+x_
+xp
+xo
+xn
+xm
+xt
+xs
+xr
+xq
+x~
+x}
+x|
+x{
+x$!
+x#!
+x"!
+x!!
+0L
+1K
+0J
+0I
+0H
+0G
+0F
+0E
+0D
+0C
+0B
+0A
+1@
+0?
+$end
+#25000
+1(
+1?
+#50000
+0)
+1,
+0(
+0@
+1J
+0?
+b0 f
+b1 f
+b10 f
+b11 f
+b100 f
+b101 f
+b110 f
+b111 f
+b1000 f
+b0 i
+b0 h
+b0 l
+b0 k
+0V
+0U
+0T
+0S
+0t
+0s
+0r
+0q
+0p
+0o
+0n
+0m
+0O
+0N
+0M
+0^
+0]
+0\
+0[
+07
+#75000
+1(
+1?
+b0 f
+b1 f
+b10 f
+b11 f
+b100 f
+b101 f
+b110 f
+b111 f
+b1000 f
+#100000
+0-
+1)
+0,
+0(
+0K
+1@
+0J
+0?
+b0 w
+b0 v
+b0 z
+b0 y
+0Z
+0Y
+0X
+0W
+0~
+0}
+0|
+0{
+0$!
+0#!
+0"!
+0!!
+0R
+0Q
+0P
+0b
+0a
+0`
+0_
+06
+05
+04
+03
+02
+01
+00
+0/
+18
+#125000
+1(
+1?
+#150000
+b0 9
+1,
+0(
+1J
+0?
+b10101010 +
+1*
+1H
+1F
+1D
+1B
+1A
+1p
+#175000
+1(
+1?
+b1 l
+b1 k
+1V
+1t
+0p
+1o
+1O
+15
+13
+11
+1/
+#200000
+1-
+0,
+0(
+1K
+0J
+0?
+0*
+b1 9
+0A
+1p
+0o
+#225000
+1(
+1?
+#250000
+1,
+0(
+1J
+0?
+b10111010 +
+1*
+1E
+1A
+0p
+1o
+b1 w
+#275000
+1(
+1?
+b10 l
+b11 k
+1U
+1s
+1p
+0O
+1N
+#300000
+0,
+0(
+0J
+0?
+0*
+b10 9
+0A
+0p
+#325000
+1(
+1?
+#350000
+1,
+0(
+1J
+0?
+b1100111 +
+1*
+1I
+1G
+0F
+0E
+1C
+0B
+1A
+1p
+b11 w
+b1 v
+1b
+08
+b0 :
+#375000
+1(
+1?
+b11 l
+b10 k
+0V
+0t
+0p
+0o
+1n
+1O
+#400000
+0,
+0(
+0J
+0?
+1.
+0*
+b11 9
+1L
+0A
+1p
+1o
+0n
+1~
+#425000
+1(
+1?
+#450000
+1,
+0(
+1J
+0?
+b11111100 +
+1*
+0I
+0H
+1F
+1E
+1B
+1A
+0p
+0o
+1n
+b10 w
+b11 v
+b1 z
+b1 y
+18
+1Z
+0~
+1}
+1$!
+1R
+1a
+12
+1~
+0}
+08
+0~
+1}
+#475000
+1(
+1?
+b1 i
+b100 l
+b110 k
+1T
+1r
+1p
+0O
+0N
+1M
+#500000
+0,
+0(
+0J
+0?
+0.
+b1 :
+0*
+b100 9
+0L
+0A
+0p
+1~
+0}
+#525000
+1(
+1?
+b1 h
+1^
+#550000
+1,
+0(
+1J
+0?
+b11101101 +
+1*
+1I
+0E
+1A
+1p
+b110 w
+b10 v
+0b
+#575000
+1(
+1?
+b101 l
+b111 k
+1V
+1t
+0p
+1o
+1O
+#600000
+0,
+0(
+0J
+0?
+1.
+0*
+b101 9
+1L
+0A
+1p
+0o
+0~
+1}
+#625000
+1(
+1?
+#650000
+1,
+0(
+1J
+0?
+b11111111 +
+1*
+1H
+1E
+1A
+0p
+1o
+b111 w
+b110 v
+b10 z
+b11 y
+1Y
+1~
+1#!
+0R
+1Q
+1`
+16
+14
+03
+02
+10
+0/
+#675000
+1(
+1?
+b11 i
+b110 l
+b101 k
+0U
+0s
+1p
+0O
+1N
+#700000
+0,
+0(
+0J
+0?
+0.
+b10 :
+0*
+b110 9
+0L
+0A
+0p
+0~
+#725000
+1(
+1?
+b11 h
+1]
+#750000
+1,
+0(
+1J
+0?
+b1010110 +
+1*
+0I
+0F
+0D
+0B
+1A
+1p
+b101 w
+b111 v
+1b
+#775000
+1(
+1?
+b111 l
+b100 k
+0V
+0t
+0p
+0o
+0n
+1m
+1O
+#800000
+0,
+0(
+0J
+0?
+1.
+0*
+b111 9
+1L
+0A
+1p
+1o
+1n
+0m
+1~
+#825000
+1(
+1?
+#850000
+1,
+0(
+1J
+0?
+b1000111 +
+1*
+1I
+0E
+1A
+0p
+0o
+0n
+1m
+b100 w
+b101 v
+b11 z
+b10 y
+0Z
+0~
+0}
+1|
+0$!
+1R
+0a
+06
+05
+13
+12
+1/
+#875000
+1(
+1?
+b10 i
+b1000 l
+b1100 k
+1S
+1q
+1p
+0O
+0N
+0M
+#900000
+0,
+0(
+0J
+0?
+0.
+b11 :
+0*
+b1000 9
+0L
+0A
+0p
+1~
+1}
+0|
+#925000
+1(
+1?
+b10 h
+0^
+#950000
+1,
+0(
+1J
+0?
+b1100011 +
+1*
+0G
+1D
+1A
+1p
+b1100 w
+b100 v
+0b
+#975000
+1(
+1?
+b1001 l
+b1101 k
+1V
+1t
+0p
+1o
+1O
+#1000000
+0,
+0(
+0J
+0?
+1.
+0*
+b1001 9
+1L
+0A
+1p
+0o
+0~
+0}
+1|
+#1025000
+1(
+1?
+#1050000
+1,
+0(
+1J
+0?
+b10000001 +
+1*
+0H
+0D
+0C
+1B
+1A
+0p
+1o
+b1101 w
+b1100 v
+b100 z
+b110 y
+1X
+1~
+1"!
+0R
+0Q
+1P
+1_
+16
+02
+#1075000
+1(
+1?
+b110 i
+b1010 l
+b1111 k
+1U
+1s
+1p
+0O
+1N
+#1100000
+0,
+0(
+0J
+0?
+0.
+b100 :
+0*
+b1010 9
+0L
+0A
+0p
+0~
+#1125000
+1(
+1?
+b110 h
+1\
+#1150000
+1,
+0(
+1J
+0?
+b1111 w
+b1101 v
+1b
+#1175000
+1(
+1?
+#1200000
+0,
+0(
+0J
+0?
+1.
+1L
+1~
+#1225000
+1(
+1?
+#1250000
+1,
+0(
+1J
+0?
+b1111 v
+b101 z
+b111 y
+1Z
+0~
+1}
+1$!
+1R
+1a
+15
+12
+#1275000
+1(
+1?
+b111 i
+#1300000
+0,
+0(
+0J
+0?
+0.
+b101 :
+0L
+1~
+0}
+#1325000
+1(
+1?
+b111 h
+1^
+#1350000
+1,
+0(
+1J
+0?
+#1375000
+1(
+1?
+#1400000
+0,
+0(
+0J
+0?
+1.
+1L
+0~
+1}
+#1425000
+1(
+1?
+#1450000
+1,
+0(
+1J
+0?
+b110 z
+b101 y
+0Y
+1~
+0#!
+0R
+1Q
+06
+03
+01
+0/
+#1475000
+1(
+1?
+b101 i
+#1500000
+0,
+0(
+0J
+0?
+0.
+b110 :
+0L
+0~
+#1525000
+1(
+1?
+b101 h
+0]
+#1550000
+1,
+0(
+1J
+0?
+#1575000
+1(
+1?
+#1600000
+0,
+0(
+0J
+0?
+1.
+1L
+1~
+#1625000
+1(
+1?
+#1650000
+1,
+0(
+1J
+0?
+b111 z
+b100 y
+0Z
+0~
+0}
+0|
+1{
+0$!
+1R
+16
+02
+#1675000
+1(
+1?
+b100 i
+#1700000
+0,
+0(
+0J
+0?
+0.
+b111 :
+0L
+1~
+1}
+1|
+0{
+#1725000
+1(
+1?
+b100 h
+0^
+#1750000
+1,
+0(
+1J
+0?
+#1775000
+1(
+1?
+#1800000
+0,
+0(
+0J
+0?
+1.
+1L
+0~
+0}
+0|
+1{
+#1825000
+1(
+1?
+#1850000
+1,
+0(
+1J
+0?
+b1000 z
+b1100 y
+1W
+1~
+1!!
+0R
+0Q
+0P
+04
+11
+#1875000
+1(
+1?
+b1100 i
+#1900000
+0,
+0(
+0J
+0?
+0.
+b1000 :
+0L
+0~
+#1925000
+1(
+1?
+b1100 h
+1[
+#1950000
+1,
+0(
+1J
+0?
+#1975000
+1(
+1?
+#2000000
+0,
+0(
+0J
+0?
+1.
+1L
+1~
+#2025000
+1(
+1?
+#2050000
+1,
+0(
+1J
+0?
+b1001 z
+b1101 y
+1Z
+0~
+1}
+1$!
+1R
+05
+01
+00
+1/
+#2075000
+1(
+1?
+b1101 i
+#2100000
+0,
+0(
+0J
+0?
+0.
+b1001 :
+0L
+1~
+0}
+#2125000
+1(
+1?
+b1101 h
+1^
+#2150000
+1,
+0(
+1J
+0?
+#2175000
+1(
+1?
+#2200000
+0,
+0(
+0J
+0?
+1.
+1L
+0~
+1}
+#2225000
+1(
+1?
+#2250000
+1,
+0(
+1J
+0?
+b1010 z
+b1111 y
+18
+1Y
+1~
+1#!
+0R
+1Q
+15
+14
+11
+10
+0/
+0~
+#2275000
+1(
+1?
+b1111 i
+#2300000
+0,
+0(
+0J
+0?
+0.
+b1010 :
+0L
+#2325000
+1(
+1?
+b1111 h
+1]
+#2350000
+1,
+0(
+1J
+0?
+#2375000
+1(
+1?
+#2400000
+0,
+0(
+0J
+0?
+#2425000
+1(
+1?
+#2450000
+1,
+0(
+1J
+0?
+#2475000
+1(
+1?
+#2500000
+0,
+0(
+0J
+0?
+#2525000
+1(
+1?
+#2550000
+1,
+0(
+1J
+0?
+#2575000
+1(
+1?
