@@ -67,7 +67,7 @@ Asynchronous_FIFO/
 
 ## Simulation Waveforms
 
-The following waveform illustrates asynchronous FIFO operation, including independent clocks, data transfer, pointer updates and full/empty status flags.
+The following waveform illustrates asynchronous FIFO operation, including independent clocks, data transfer and full/empty status flags.
 
 ![Asynchronous FIFO Simulation Waveforms](simulation/waveforms.png)
 
