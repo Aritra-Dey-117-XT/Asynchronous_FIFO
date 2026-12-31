@@ -1,4 +1,3 @@
-
 # Asynchronous FIFO Design
 
 A parameterized Asynchronous FIFO designed using **Verilog HDL** to enable reliable data transfer between independent clock domains using Gray-code pointer synchronization and dual-flop synchronizers.
@@ -11,6 +10,8 @@ A parameterized Asynchronous FIFO designed using **Verilog HDL** to enable relia
 - Parameterized FIFO depth and data width
 - Separate read, write and memory control modules
 - Protection against writes when full and reads when empty
+- Concurrent read and write operations
+- Verification of FIFO full and empty conditions
 
 ## Project Structure
 
@@ -31,7 +32,8 @@ Asynchronous_FIFO/
     ├── Async_FIFO.vcd
     ├── simulation_results.txt
     ├── waveforms.do
-    └── waveforms.pdf
+    ├── waveforms.pdf
+    └── waveforms.png
 ```
 
 ## Module Description
@@ -44,7 +46,7 @@ Asynchronous_FIFO/
 
 ## Default Parameters
 
-| Parameter | Value (bits) |
+| Parameter | Value |
 |---|---:|
 | Address Size | 3 |
 | Data Width | 8 |
@@ -52,10 +54,23 @@ Asynchronous_FIFO/
 | Pointer Width | 4 |
 
 ## Simulation
+
 - **HDL:** Verilog
 - **Simulator:** ModelSim
+- **Write Clock Period:** 50 ns
+- **Read Clock Period:** 100 ns
 - **Clock Domains:** Independent read and write clocks with different frequencies.
-- **Verification:** Testbench with hexadecimal stimulus data and read-data comparison.
+- **Stimulus:** Hexadecimal input data loaded from a text file.
+- **Verification:** Read-data comparison, concurrent read/write operations, and full/empty boundary-condition testing.
+- **Overflow Protection:** Verifies that write requests are rejected when the FIFO is full.
+- **Underflow Protection:** Verifies that read requests are rejected when the FIFO is empty.
+
+## Simulation Waveforms
+
+The following waveform illustrates asynchronous FIFO operation, including independent clocks, data transfer, pointer updates and full/empty status flags.
+
+![Asynchronous FIFO Simulation Waveforms](simulation/waveforms.png)
 
 ## Tools & Technologies
-Verilog HDL | RTL Design | Asynchronous FIFO | CDC | Gray Code | ModelSim | Digital Design
+
+Verilog HDL | RTL Design | Asynchronous FIFO | Clock Domain Crossing (CDC) | Gray Code | ModelSim | Digital Design

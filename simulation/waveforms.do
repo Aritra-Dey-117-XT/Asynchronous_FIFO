@@ -10,12 +10,10 @@ add wave -noupdate -radix hexadecimal /Async_FIFO_TB/r_inc
 add wave -noupdate -radix hexadecimal /Async_FIFO_TB/r_data
 add wave -noupdate -radix hexadecimal /Async_FIFO_TB/w_full
 add wave -noupdate -radix hexadecimal /Async_FIFO_TB/r_empty
-add wave -noupdate -radix hexadecimal /Async_FIFO_TB/wrt_itr
-add wave -noupdate -radix hexadecimal /Async_FIFO_TB/rd_itr
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
-quietly wave cursor active 1
-configure wave -namecolwidth 171
+quietly wave cursor active 0
+configure wave -namecolwidth 200
 configure wave -valuecolwidth 100
 configure wave -justifyvalue left
 configure wave -signalnamewidth 0
@@ -29,4 +27,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ps
 update
-WaveRestoreZoom {0 ps} {2011136 ps}
+WaveRestoreZoom {0 ps} {2563074 ps}
